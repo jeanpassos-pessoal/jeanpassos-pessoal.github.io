@@ -127,7 +127,7 @@
     .then(r=>r.json()).then(rs=>{
       const box = document.getElementById('repos');
       rs = Array.isArray(rs) ? rs.filter(r=>!r.fork && r.name.toLowerCase()!=='jeanpassos-pessoal' && !r.name.endsWith('.github.io')) : [];
-      if(!rs.length){ box.innerHTML='<p class="empty">// em breve: meus projetos aparecem aqui automaticamente.</p>'; return; }
+      if(!rs.length){ box.innerHTML='<div class="empty" style="text-align:center;padding:40px 24px"><div style="font-size:42px;margin-bottom:10px">🔒</div><p style="color:var(--txt);font-size:16px;margin-bottom:6px">Sorry! Meus projetos estão todos no privado.</p><p>Mas logo terá algum público por aqui 🚀</p></div>'; return; }
       box.innerHTML = rs.map(r=>`<div class="repo">
         <h3><a href="${r.html_url}" target="_blank">📁 ${r.name}</a></h3>
         <p>${r.description||'sem descrição'}</p>
